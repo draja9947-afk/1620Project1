@@ -1,3 +1,4 @@
+#A.i. was used in the identifying and fixing of errors and bugs.
 """Main entry point for the PyQt6 Grades GUI application"""
 import sys
 from PyQt6.QtWidgets import QApplication

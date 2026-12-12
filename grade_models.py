@@ -1,7 +1,12 @@
+#A.i. was used in the identifying and fixing of errors and bugs.
 """Data models and file storage managers"""
 import csv
 import os
 
+# Double underscores were used instead of single underscores because name mangling
+# prevents subclasses from accidentally overriding attributes or bypass validation.
+# Helps in @property by hiding raw data inside the class so external code
+# can't interfere.
 class Person:
     """Base class representing a person with a name"""
     def __init__(self, student_name: str) -> None:

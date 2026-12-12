@@ -1,7 +1,12 @@
+#A.i. was used in the identifying and fixing of errors and bugs.
 """PyQT6 graphical user interface for the Grades application"""
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QPushButton, QVBoxLayout, QWidget
 
+# Double underscores were used instead of single underscores because name mangling
+# prevents subclasses from accidentally overriding attributes or bypass validation.
+# Helps in @property by hiding raw data inside the class so external code
+# can't interfere.
 class GradesWindow(QMainWindow):
     """Main window managing layout and dynamic score widgets."""
     def __init__(self) -> None:

@@ -1,8 +1,11 @@
+#A.i. was used in the identifying and fixing of errors and bugs.
 """Controller logic connecting PyQt6 GUI events to data models and storage"""
 
 from grade_gui import GradesWindow
 from grade_models import GradeStorageManager, StudentGradeRecord
 
+# The name mangling was used to keep methods like __connect_signals inside. Furthermore, other attributes like
+# self.__storage are kept strictly private in GradeController and cannot be accidentally modified in main2.
 class GradeController(GradesWindow):
     """Inherits from GRadesWindow to manage user interaction and validation."""
 
@@ -19,6 +22,8 @@ class GradeController(GradesWindow):
         self.attempts_input.textChanged.connect(self.__handle_attempts_changed)
         self.submit_button.clicked.connect(self.__handle_submit)
 
+    #Double underscores are used for name mangling in order to keep internal helper methods
+    #strictly private to GradeController and avoid collisions with GradesWindow
     def __handle_attempts_changed(self, raw_text: str) -> None:
         """Updates dynamic score input fields when attempt input changes.
         Args:
@@ -77,7 +82,8 @@ class GradeController(GradesWindow):
             raise ValueError("Please enter a valid number of attempts.")
 
         parsed: list[float] = []
-        for index, raw_val in enumerate(raw_scores, start=1):
+        for index, raw_val in enumerate(raw_scores, start=1): #Enumerate is used here to help tell which field(s)
+            # failed validation.
             cleaned: str = raw_val.strip()
             if not cleaned:
                 raise ValueError(f"Score {index} cannot be empty.")
